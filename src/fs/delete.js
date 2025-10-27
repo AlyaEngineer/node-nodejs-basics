@@ -1,5 +1,20 @@
+import { unlink, access, constants } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
 const remove = async () => {
-  // Write your code here
+  const filePath = join(__dirname, 'files', 'fileToRemove.txt');
+
+  try {
+    await access(filePath, constants.F_OK);
+
+    await unlink(filePath);
+  } catch (error) {
+    throw new Error('FS operation failed');
+  }
 };
 
 await remove();
